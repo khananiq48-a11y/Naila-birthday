@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise for Naila 🎂</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;
+overflow:hidden;
+}
+
+/* container */
+
+.box{
+margin-top:120px;
+background:rgba(255,255,255,0.15);
+padding:30px;
+border-radius:20px;
+width:360px;
+margin-left:auto;
+margin-right:auto;
+backdrop-filter:blur(10px);
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.hidden{
+display:none;
+}
+
+input{
+padding:10px;
+width:90%;
+border:none;
+border-radius:10px;
+margin:10px 0;
+}
+
+button{
+padding:10px 25px;
+border:none;
+border-radius:20px;
+background:#ff3b6b;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* balloons */
+
+.balloon{
+position:absolute;
+bottom:-120px;
+font-size:40px;
+animation:floatBalloon 10s linear infinite;
+}
+
+@keyframes floatBalloon{
+0%{transform:translateY(0)}
+100%{transform:translateY(-110vh)}
+}
+
+/* cake */
+
+.cake{
+font-size:60px;
+margin:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="balloons"></div>
+
+<!-- PAGE 1 -->
+
+<div class="box" id="page1">
+<h2>🎉 Birthday Surprise 🎉</h2>
+
+<p>Who is Putnuu?</p>
+<input type="text" id="q1">
+
+<p>Enter DOB</p>
+<input type="date" id="dob">
+
+<br>
+<button onclick="next1()">Next ❤️</button>
+
+<p id="error1"></p>
+</div>
+
+
+<!-- PAGE 2 -->
+
+<div class="box hidden" id="page2">
+
+<h2>One More Question 😊</h2>
+
+<p>What did you eat with your partner just before one hour?</p>
+
+<input type="text" id="q2">
+
+<br>
+<button onclick="next2()">Next 🎈</button>
+
+<p id="error2"></p>
+
+</div>
+
+
+<!-- PAGE 3 -->
+
+<div class="box hidden" id="page3">
+
+<h2>Last Question 💖</h2>
+
+<p>Whom do you love most in your life after your parents?</p>
+
+<input type="text" id="q3">
+
+<br>
+<button onclick="next3()">Finish 🎂</button>
+
+<p id="error3"></p>
+
+</div>
+
+
+<!-- FINAL PAGE -->
+
+<div class="box hidden" id="final">
+
+<h1>🎂 Happy Birthday Naila 🎂</h1>
+
+<div class="cake">🎂🎂🎂</div>
+
+<h2>
+I love you so much meri jaan ❤️<br><br>
+Happy Birthday once again my love Naila ❤️<br><br>
+Sorry for all my mistakes baby ❤️
+</h2>
+
+</div>
+
+
+<script>
+
+/* balloons animation */
+
+function createBalloon(){
+let balloon=document.createElement("div");
+balloon.className="balloon";
+balloon.innerHTML="🎈";
+balloon.style.left=Math.random()*100+"vw";
+balloon.style.animationDuration=(6+Math.random()*4)+"s";
+
+document.body.appendChild(balloon);
+
+setTimeout(()=>{balloon.remove()},10000);
+}
+
+setInterval(createBalloon,600);
+
+
+/* questions logic */
+
+function next1(){
+
+let a1=document.getElementById("q1").value.toLowerCase();
+
+if(a1==="aniq"){
+document.getElementById("page1").classList.add("hidden");
+document.getElementById("page2").classList.remove("hidden");
+}
+else{
+document.getElementById("error1").innerText="Wrong answer 😢";
+}
+
+}
+
+function next2(){
+
+let a2=document.getElementById("q2").value.toLowerCase();
+
+if(a2==="momos"){
+document.getElementById("page2").classList.add("hidden");
+document.getElementById("page3").classList.remove("hidden");
+}
+else{
+document.getElementById("error2").innerText="Wrong answer 😢";
+}
+
+}
+
+function next3(){
+
+let a3=document.getElementById("q3").value.toLowerCase();
+
+if(a3==="aniq"){
+document.getElementById("page3").classList.add("hidden");
+document.getElementById("final").classList.remove("hidden");
+}
+else{
+document.getElementById("error3").innerText="Wrong answer 😢";
+}
+
+}
+
+</script>
+
+</body>
+</html>
